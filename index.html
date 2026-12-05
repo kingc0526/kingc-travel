@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>绍兴 · 烟雨四日 — 一个人的采风与静养</title>
+<style>
+  :root{
+    --paper:#f4f1ea;
+    --paper-2:#ece7dc;
+    --ink:#1c1a17;
+    --ink-2:#4f4a42;
+    --ink-3:#6a6459;
+    --rain:#52696b;
+    --rain-2:#a8b6b4;
+    --cinnabar:#a8422f;
+    --line:#d9d2c3;
+    --radius:2px;
+    --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 纸纹 */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:0;
+    opacity:.5;
+    background-image:radial-gradient(rgba(28,26,23,.045) 1px,transparent 1px);
+    background-size:4px 4px;
+  }
+  .wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 28px 96px}
+
+  /* ---------- 封面 ---------- */
+  .hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+  .hero .kicker{
+    font-family:var(--serif);
+    font-size:12px;letter-spacing:.36em;color:var(--cinnabar);
+    text-transform:uppercase;margin-bottom:22px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(38px,7vw,64px);
+    font-weight:600;letter-spacing:.06em;
+    line-height:1.08;margin:0 0 14px;
+  }
+  .hero .sub{
+    font-family:var(--serif);
+    font-size:clamp(16px,2.4vw,21px);
+    color:var(--ink-2);letter-spacing:.14em;margin:0 0 30px;
+  }
+  .hero .meta{
+    display:flex;flex-wrap:wrap;gap:10px 28px;
+    font-size:13px;color:var(--ink-3);letter-spacing:.05em;
+  }
+  .hero .meta b{color:var(--ink);font-weight:500}
+  .hero .rule{
+    width:56px;height:2px;background:var(--cinnabar);margin:0 0 26px;
+  }
+
+  /* ---------- 决策说明 ---------- */
+  .preface{
+    margin:44px 0 8px;
+    display:grid;grid-template-columns:1fr;gap:0;
+    border-left:2px solid var(--cinnabar);
+    padding:4px 0 4px 24px;
+  }
+  .preface h2{
+    font-family:var(--serif);font-size:16px;font-weight:600;
+    letter-spacing:.12em;margin:0 0 12px;color:var(--ink);
+  }
+  .preface p{margin:0 0 12px;color:var(--ink-2);max-width:64ch}
+  .preface p:last-child{margin-bottom:0}
+  .preface em{font-style:normal;color:var(--cinnabar)}
+
+  /* ---------- 江南对比 ---------- */
+  .cmpsec{margin-top:44px}
+  .cmpsec h3{
+    font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:.1em;
+    margin:0 0 4px;color:var(--ink);
+  }
+  .cmpwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:14px}
+  .cmp{width:100%;border-collapse:collapse;font-size:13px}
+  .cmp th{
+    text-align:left;font-weight:500;font-size:12px;letter-spacing:.14em;
+    color:var(--ink-3);border-bottom:1px solid var(--ink);padding:0 12px 9px 0;white-space:nowrap;
+  }
+  .cmp td{padding:12px 12px 12px 0;border-bottom:1px dashed var(--line);color:var(--ink-2);vertical-align:top}
+  .cmp td:first-child{font-family:var(--serif);color:var(--ink);font-weight:600;white-space:nowrap}
+  .cmp td:last-child{color:var(--cinnabar);white-space:nowrap;font-size:12px}
+  .cmp tr.pick td{background:rgba(168,66,47,.05)}
+
+  /* ---------- 天气 ---------- */
+  .wx{
+    margin-top:52px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(109,131,133,.06),rgba(109,131,133,.02));
+    padding:22px 24px;
+  }
+  .wx h2{
+    font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.16em;
+    margin:0 0 4px;
+  }
+  .wx .wxsum{font-size:13px;color:var(--ink-3);margin:0 0 18px}
+  .wx-days{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .wx-day{background:var(--paper);padding:14px 12px;text-align:center}
+  .wx-day .d{font-size:12px;color:var(--ink-3);letter-spacing:.08em}
+  .wx-day .ic{font-family:var(--serif);font-size:15px;margin:7px 0 4px;color:var(--rain)}
+  .wx-day .t{font-size:14px;font-variant-numeric:tabular-nums}
+  .wx-day .t b{font-weight:600}
+  .wx-day .t span{color:var(--ink-3)}
+  .wx-clothing{
+    margin:18px 0 0;padding-top:16px;border-top:1px dashed var(--line);
+    font-size:13px;color:var(--ink-2);display:grid;gap:6px;
+  }
+  .wx-clothing span{color:var(--cinnabar);font-family:var(--serif);letter-spacing:.1em;margin-right:8px}
+
+  /* ---------- 日导航 ---------- */
+  .daynav{
+    position:sticky;top:0;z-index:20;
+    margin:40px 0 0;padding:12px 0;
+    background:rgba(244,241,234,.975);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:1px solid var(--line);
+    display:flex;gap:8px;overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .daynav::-webkit-scrollbar{display:none}
+  .daynav a{
+    flex:0 0 auto;text-decoration:none;color:var(--ink-2);
+    font-size:13px;letter-spacing:.08em;padding:6px 12px;
+    border:1px solid transparent;border-radius:var(--radius);
+    white-space:nowrap;transition:.2s;
+  }
+  .daynav a:hover{border-color:var(--line);background:var(--paper-2)}
+  .daynav a b{font-weight:600;margin-right:6px;color:var(--ink)}
+  .daynav a.on{border-color:var(--cinnabar);color:var(--cinnabar)}
+  .daynav a.on b{color:var(--cinnabar)}
+
+  /* ---------- 每日 ---------- */
+  .day{padding:56px 0 8px;border-bottom:1px solid var(--line)}
+  .day:last-of-type{border-bottom:0}
+  .day-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:8px}
+  .day-date{
+    font-family:var(--serif);font-size:clamp(26px,4.4vw,34px);
+    letter-spacing:.04em;font-weight:600;font-variant-numeric:tabular-nums;
+  }
+  .day-date small{font-size:.5em;letter-spacing:.14em;color:var(--ink-3);margin-left:10px;font-family:var(--sans)}
+  .day-theme{
+    font-family:var(--serif);font-size:14px;letter-spacing:.2em;color:var(--cinnabar);
+  }
+  .day-wx{
+    margin-left:auto;font-size:13px;color:var(--rain);
+    border:1px solid var(--rain-2);padding:2px 10px;border-radius:999px;
+    white-space:nowrap;
+  }
+  .day-sum{
+    font-family:var(--serif);color:var(--ink-2);font-size:15px;
+    letter-spacing:.06em;margin:0 0 30px;
+  }
+
+  .tl{position:relative;margin:0;padding:0;list-style:none}
+  .tl::before{
+    content:"";position:absolute;left:100px;top:8px;bottom:8px;width:1px;
+    background:linear-gradient(180deg,var(--line),var(--line) 92%,transparent);
+  }
+  .tl li{position:relative;display:grid;grid-template-columns:92px 1fr;gap:0 26px;padding-bottom:26px}
+  .tl li::after{
+    content:"";position:absolute;left:96px;top:9px;width:9px;height:9px;
+    border-radius:50%;background:var(--paper);border:1.5px solid var(--rain);
+  }
+  .tl li.hl::after{background:var(--cinnabar);border-color:var(--cinnabar)}
+  .tl .time{
+    font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink-3);
+    letter-spacing:.04em;padding-top:2px;text-align:right;
+  }
+  .tl .body{padding-left:2px;min-width:0}
+  .tl .name{font-size:15px;font-weight:600;letter-spacing:.02em;margin:0 0 3px}
+  .tl .name .dur{font-weight:400;color:var(--ink-3);font-size:13px;margin-left:10px;letter-spacing:.04em}
+  .tl .meta{
+    font-size:13px;color:var(--rain);letter-spacing:.03em;margin:0 0 6px;
+    display:flex;flex-wrap:wrap;gap:4px 14px;
+  }
+  .tl .note{font-size:13px;color:var(--ink-2);margin:0;max-width:62ch}
+  .tl .cost{color:var(--cinnabar);font-variant-numeric:tabular-nums}
+
+  .meal{
+    margin:10px 0 0;padding:12px 16px;background:var(--paper-2);
+    border-left:2px solid var(--rain-2);
+  }
+  .meal .mname{font-weight:600;font-size:14px;margin:0 0 3px}
+  .meal .mrow{font-size:13px;color:var(--ink-2);margin:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+
+  /* ---------- 酒店 ---------- */
+  .sec{padding:64px 0 0}
+  .sec-h{display:flex;align-items:baseline;gap:16px;margin:0 0 6px}
+  .sec-h h2{
+    font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.1em;margin:0;
+  }
+  .sec-h .en{font-size:12px;letter-spacing:.3em;color:var(--ink-3);text-transform:uppercase}
+  .sec-sub{color:var(--ink-3);font-size:13px;margin:0 0 28px}
+
+  .city-h{
+    font-family:var(--serif);font-size:14px;letter-spacing:.2em;color:var(--rain);
+    margin:26px 0 12px;padding-bottom:8px;border-bottom:1px dashed var(--line);
+  }
+  .hotels{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:16px}
+  .hotel{
+    border:1px solid var(--line);background:var(--paper);
+    padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;
+    transition:.2s;
+  }
+  .hotel:hover{border-color:var(--rain-2);background:#f7f5ef}
+  .hotel .hname{font-weight:600;font-size:14px;line-height:1.45;margin:0}
+  .hotel .harea{font-size:12px;color:var(--ink-3);margin:0}
+  .hotel .hprice{
+    font-family:var(--serif);font-size:22px;letter-spacing:.02em;
+    font-variant-numeric:tabular-nums;margin:2px 0 0;
+  }
+  .hotel .hprice small{font-size:12px;color:var(--ink-3);letter-spacing:.06em;margin-left:4px;font-family:var(--sans)}
+  .hotel .hhigh{font-size:13px;color:var(--ink-2);margin:0;flex:1}
+  .hotel .hsrc{font-size:12px;color:var(--rain);letter-spacing:.08em}
+
+  /* ---------- 预算 ---------- */
+  .budget{margin-top:6px}
+  .brow{
+    display:grid;grid-template-columns:110px 1fr 92px;gap:16px;align-items:center;
+    padding:14px 0;border-bottom:1px dashed var(--line);
+  }
+  .brow .bl{font-family:var(--serif);font-size:14px;letter-spacing:.08em}
+  .brow .bbar{height:3px;background:var(--paper-2);position:relative}
+  .brow .bbar i{position:absolute;left:0;top:0;bottom:0;background:var(--rain);display:block}
+  .brow .bval{
+    text-align:right;font-variant-numeric:tabular-nums;font-size:14px;
+    font-family:var(--serif);letter-spacing:.02em;
+  }
+  .brow .bval small{color:var(--ink-3);font-size:12px;margin-left:6px;font-family:var(--sans)}
+  .btotal{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-top:18px;padding:18px 0 0;border-top:1px solid var(--ink);
+  }
+  .btotal .lb{font-family:var(--serif);letter-spacing:.16em;font-size:14px}
+  .btotal .vl{font-family:var(--serif);font-size:34px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .btotal .vl small{font-size:13px;color:var(--ink-3);margin-left:8px;font-family:var(--sans)}
+  .bnote{font-size:12px;color:var(--ink-3);margin:12px 0 0;max-width:520px}
+
+  /* ---------- 清单 ---------- */
+  .tips{list-style:none;padding:0;margin:0;max-width:640px;display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tips li{
+    background:var(--paper);padding:15px 18px 15px 46px;position:relative;
+    font-size:13px;color:var(--ink-2);
+  }
+  .tips li::before{
+    content:"※";position:absolute;left:18px;top:13px;color:var(--cinnabar);font-family:var(--serif);
+  }
+
+  .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:4px}
+  .photo{background:var(--paper);padding:20px 20px 22px}
+  .photo h3{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.1em;margin:0 0 8px}
+  .photo p{font-size:13px;color:var(--ink-2);margin:0}
+  .photo:first-child{background:#f7f4ec}
+
+  .book{width:100%;border-collapse:collapse;margin-top:4px;font-size:13px}
+  .book th{
+    text-align:left;font-weight:500;font-size:12px;letter-spacing:.18em;
+    color:var(--ink-3);border-bottom:1px solid var(--ink);padding:0 0 10px;
+  }
+  .book td{padding:14px 12px 14px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+  .book td:first-child{
+    font-family:var(--serif);color:var(--cinnabar);letter-spacing:.04em;
+    white-space:nowrap;font-variant-numeric:tabular-nums;width:104px;
+  }
+  .book td:nth-child(2){font-weight:600;width:38%}
+  .book td:last-child{color:var(--ink-2);font-size:13px}
+
+  .foot{
+    margin-top:72px;padding-top:22px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;
+    font-size:12px;color:var(--ink-3);letter-spacing:.08em;
+  }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:720px){
+    .wrap{padding:0 18px 72px}
+    .hero{padding:52px 0 30px}
+    .wx{padding:18px 16px}
+    .wx-days{grid-template-columns:repeat(2,1fr)}
+    .tl::before{left:10px}
+    .tl li{grid-template-columns:1fr;gap:2px;padding-left:30px;padding-bottom:24px}
+    .tl li::after{left:6px;top:7px}
+    .tl .time{text-align:left;padding-top:0;margin-bottom:1px;font-size:12px;color:var(--cinnabar);letter-spacing:.1em}
+    .day-wx{margin-left:0}
+    .cmp{font-size:12px;min-width:560px}
+    .cmp th,.cmp td{padding-right:10px}
+    .daynav a .nt{display:none}
+    .daynav a{padding:8px 16px;font-size:13px}
+    .brow{grid-template-columns:1fr 78px;gap:6px 12px}
+    .brow .bbar{grid-column:1 / -1;grid-row:2}
+    .book td:nth-child(2){width:auto}
+    .book thead{display:none}
+    .book tr{display:block;padding:12px 0;border-bottom:1px dashed var(--line)}
+    .book td{display:block;border:0;padding:2px 0;width:auto}
+  }
+
+  /* ---------- 打印 ---------- */
+  @media print{
+    body{background:#fff;font-size:11pt}
+    body::before{display:none}
+    .daynav{display:none}
+    .wrap{max-width:none;padding:0}
+    .day,.sec{page-break-inside:auto}
+    .tl li,.hotel,.photo,.tips li{page-break-inside:avoid}
+    .hero{padding-top:0}
+    .day{padding-top:28px}
+    .sec{padding-top:32px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="rule"></div>
+    <div class="kicker">Shaoxing · Misty Rain · 2026</div>
+    <h1>绍兴 · 烟雨四日</h1>
+    <p class="sub">一个人的采风与静养</p>
+    <div class="meta">
+      <span>时间 <b>2026.12.14 — 12.17</b></span>
+      <span>路线 <b>上海进出 · 绍兴老城 3 晚</b></span>
+      <span>同行 <b>独自一人</b></span>
+      <span>聚焦 <b>拍摄采风 · 修心</b></span>
+    </div>
+  </header>
+
+  <section class="preface">
+    <h2>为什么这次不去上海，也不去杭州</h2>
+    <p>这两座城市你去过很多次了，再走一遍不会有新的东西。从虹桥出发一小时十五分能到的地方，才是这四天真正的半径——沿着高铁线往南，江南还有一整片没被走透。</p>
+    <p>我把候选按「雨里好不好看、人多不多、能不能住满三晚」筛了一遍：<em>绍兴</em>胜在它是活的——老城里有原住民、有六百多座桥、有乌篷船、有黄酒，雨天不是景点的敌人，反而是它的常态。南浔更美，但一个镇子两小时就走完了，撑不住三晚；西塘太挤，苏州你大概去过，徽州太远。</p>
+    <p>还有一件事只有十二月才有：柯桥的<em>安昌</em>，家家屋檐下挂满腊肠、酱鸭、鱼干。那不是给游客搭的布景，是别人的日子。这一条就够我把它排进去。</p>
+    <p>所以这四天：一趟高铁，一个地方，三个晚上不挪窝。白天在巷子、桥、湖和山里，晚上温一壶黄酒。雨一直下也没关系——绍兴的廊棚和骑楼，本来就是为雨造的。</p>
+  </section>
+
+  <section class="cmpsec">
+    <h3>为什么是绍兴，不是别的江南</h3>
+    <div class="cmpwrap">
+    <table class="cmp">
+      <thead><tr><th>地方</th><th>虹桥出发</th><th>雨里的样子</th><th>人多不多</th><th>我的判断</th></tr></thead>
+      <tbody>
+        <tr class="pick"><td>绍兴</td><td>1 小时 15 分</td><td>水巷、石桥、台门、黄酒；安昌有腊味</td><td>少</td><td>★★★★★ 就是它</td></tr>
+        <tr><td>湖州 · 南浔</td><td>43 分钟（沪苏湖）</td><td>百间楼晨雾、廊桥倒影</td><td>很少</td><td>★★★★☆ 镇小，住不满</td></tr>
+        <tr><td>苏州</td><td>约 25 分钟</td><td>园林雨景、平江路</td><td>多</td><td>★★★☆☆ 你大概去过</td></tr>
+        <tr><td>嘉兴 · 西塘</td><td>约 40 分钟</td><td>廊棚、水巷</td><td>很多</td><td>★★☆☆☆ 太挤</td></tr>
+        <tr><td>徽州 · 歙县</td><td>2 小时 40 分（黄山北转）</td><td>牌坊、祠堂、渔梁坝</td><td>少</td><td>★★★★☆ 好，但太远</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="wx" id="wx"></section>
+
+  <nav class="daynav" id="daynav"></nav>
+
+  <main id="app"></main>
+
+  <section class="sec" id="hotels-sec">
+    <div class="sec-h"><h2>住哪里</h2><span class="en">Stay</span></div>
+    <p class="sec-sub">上海两晚不换酒店——雨天拖着箱子换住处，是这趟最不值当的消耗。杭州一晚住进山里，为了第二天早上的雾。</p>
+    <div id="hotels"></div>
+  </section>
+
+  <section class="sec" id="budget-sec">
+    <div class="sec-h"><h2>预算</h2><span class="en">Budget</span></div>
+    <p class="sec-sub">单人四天，不含已订机票。数字按中档偏省算，留了余量。</p>
+    <div class="budget" id="budget"></div>
+  </section>
+
+  <section class="sec" id="photo-sec">
+    <div class="sec-h"><h2>拍摄笔记</h2><span class="en">Field Notes</span></div>
+    <p class="sec-sub">这几天不下雨的可能性很低。与其等光，不如把雨当成光。</p>
+    <div class="photos" id="photos"></div>
+  </section>
+
+  <section class="sec" id="book-sec">
+    <div class="sec-h"><h2>出发前要做的事</h2><span class="en">To Do</span></div>
+    <p class="sec-sub">前两条是硬门槛，抢不到就进不去，请设闹钟。</p>
+    <div id="book"></div>
+  </section>
+
+  <section class="sec" id="tips-sec">
+    <div class="sec-h"><h2>几句提醒</h2><span class="en">Notes</span></div>
+    <p class="sec-sub"></p>
+    <ul class="tips" id="tips"></ul>
+  </section>
+
+  <footer class="foot">
+    <span id="gen"></span>
+    <span>天气为模型预报，出行前请再确认 · 门票与预约政策以官方为准</span>
+  </footer>
+</div>
+
+<script id="tripdata" type="application/json">{
+  "title": "绍兴 · 烟雨四日",
+  "subtitle": "一个人的采风与静养",
+  "dateRange": "2026-12-14 ~ 12-17",
+  "travelers": "1人（独行）",
+  "generationDate": "2026-12-04",
+  "weather": {
+    "summary": "四天连雨，12/16 最冷，12/17 有望转好",
+    "avgHigh": 8,
+    "avgLow": 4,
+    "rainfall": "4天均有雨，12/17 降水概率降至 41%",
+    "clothing": "抓绒 + 防风防水外壳 + 薄羽绒内胆；手套、帽子、暖宝宝；鞋必须防滑防水",
+    "tips": "湿冷比温度更难受，12/16 只有 3–5℃；香炉峰台阶终年潮湿；相机从冷雨进暖气房先装密封袋回温"
+  },
+  "days": [
+    {
+      "date": "12/14",
+      "weekday": "周一",
+      "theme": "落地 · 入巷",
+      "weather": {
+        "icon": "rainy",
+        "high": 10,
+        "low": 6,
+        "text": "小雨"
+      },
+      "summary": "不进城，直接往南。下午三点，人已经在青石板上。",
+      "activities": [
+        {
+          "time": "09:45",
+          "name": "浦东 T1 落地（MU5326）",
+          "duration": "45min",
+          "cost": 0,
+          "transport": "出站、取行李",
+          "note": "7:30 从白云 T3 起飞。10:30 前后能走出航站楼"
+        },
+        {
+          "time": "10:30",
+          "name": "浦东 → 虹桥火车站",
+          "duration": "1h40",
+          "cost": 8,
+          "transport": "地铁 2 号线（或磁浮 + 2 号线）",
+          "note": "2 号线直达约 1 小时 40 分、8 元。赶时间先坐磁浮到龙阳路再换 2 号线，能省半小时（磁浮 50 元）"
+        },
+        {
+          "time": "12:40",
+          "name": "上海虹桥 → 绍兴北",
+          "duration": "1h20",
+          "cost": 100,
+          "transport": "高铁，班次密集",
+          "note": "买 12:40 之后的班次，稳妥订 13:00 前后——班次密，改签容易。浦东取行李常要 20 分钟，别卡太紧",
+          "hl": true
+        },
+        {
+          "time": "14:00",
+          "name": "绍兴北 → 老城（书圣故里 / 仓桥直街）",
+          "duration": "30min",
+          "cost": 45,
+          "transport": "打车",
+          "note": "15 公里。BRT1 号线只要 2 元，但要 40 分钟，雨天等车难受，一个人打车更省力",
+          "hl": true
+        },
+        {
+          "time": "14:45",
+          "name": "入住台门民宿，寄包",
+          "duration": "—",
+          "cost": 0,
+          "transport": "步行",
+          "note": "住书圣故里或仓桥直街，步行能覆盖老城大半。房里有天井的更好，雨声会一直响"
+        },
+        {
+          "time": "15:20",
+          "name": "书圣故里（蕺山脚下）",
+          "duration": "1h10",
+          "cost": 0,
+          "transport": "步行",
+          "note": "题扇桥、躲婆弄、王羲之故宅、蕺山书院。巷子窄，白墙高，雨顺着瓦当往下滴",
+          "hl": true
+        },
+        {
+          "time": "16:40",
+          "name": "仓桥直街 → 宝珠桥 → 八字桥 → 广宁桥",
+          "duration": "1h30",
+          "cost": 0,
+          "transport": "步行",
+          "note": "天 16:55 就暗，走到桥上正好蓝调。八字桥是宋代的「立交桥」，广宁桥一带几乎没有游客，河埠头的石阶一直伸进水里",
+          "hl": true
+        },
+        {
+          "time": "18:30",
+          "name": "晚餐",
+          "meal": {
+            "name": "咸亨酒店",
+            "cuisine": "绍兴菜",
+            "perPerson": 90,
+            "recommended": "茴香豆、霉干菜扣肉、醉鸡、太雕酒",
+            "location": "鲁迅中路 179 号"
+          }
+        },
+        {
+          "time": "20:00",
+          "name": "回民宿，温一壶黄酒",
+          "duration": "—",
+          "cost": 0,
+          "transport": "步行",
+          "note": "绍兴的黄酒要温着喝。加饭醇、元红清、香雪甜，一个人一小壶"
+        }
+      ]
+    },
+    {
+      "date": "12/15",
+      "weekday": "周二",
+      "theme": "山与湖",
+      "weather": {
+        "icon": "rainy",
+        "high": 7,
+        "low": 3,
+        "text": "小雨"
+      },
+      "summary": "早上爬山看雾里的城，上午坐船看雨里的湖，晚上再把鲁迅故里走完。",
+      "activities": [
+        {
+          "time": "06:40",
+          "name": "香炉峰（炉峰禅寺）",
+          "duration": "2h",
+          "cost": 15,
+          "transport": "打车 20min 约 ¥30",
+          "note": "5:00 就开门，门票 15 元含电瓶车。石阶约一千级，四十分钟到顶。雨天山顶常起雾，整座绍兴城泡在水汽里——这趟最值得早起的地方。台阶湿滑，慢走",
+          "hl": true
+        },
+        {
+          "time": "09:00",
+          "name": "下山，回城吃早点",
+          "duration": "40min",
+          "cost": 0,
+          "transport": "打车",
+          "note": "豆腐年糕、面饽饽、糟鸡。老城早点铺七点就开"
+        },
+        {
+          "time": "09:40",
+          "name": "东湖",
+          "duration": "1h30",
+          "cost": 50,
+          "transport": "打车 15min 约 ¥25",
+          "note": "8:00–17:00，16:30 停止入园。采石留下的峭壁围着一汪水，雨点落在水面上，坐乌篷船钻陶公洞、仙桃洞最妙",
+          "hl": true
+        },
+        {
+          "time": "10:10",
+          "name": "乌篷船",
+          "duration": "40min",
+          "cost": 85,
+          "transport": "景区码头",
+          "note": "85 元一条船，限三人，往返要买两张。一个人包船略贵，但船上那四十分钟是这趟最安静的时候"
+        },
+        {
+          "time": "12:00",
+          "name": "午餐",
+          "meal": {
+            "name": "老绍兴菜馆",
+            "cuisine": "绍兴菜",
+            "perPerson": 70,
+            "recommended": "清蒸白鱼、绍三鲜、酱爆螺蛳、霉干菜烧肉",
+            "location": "鲁迅路一带"
+          }
+        },
+        {
+          "time": "13:30",
+          "name": "回民宿歇脚、修图",
+          "duration": "2h",
+          "cost": 0,
+          "transport": "步行",
+          "note": "雨天不要连着赶。下午留白，晚上才有精神"
+        },
+        {
+          "time": "17:00",
+          "name": "鲁迅故里",
+          "duration": "2h",
+          "cost": 0,
+          "transport": "步行",
+          "note": "免费，但要实名预约（公众号「绍兴市文旅集团」）。周二开到 21:00，17 点后几乎没人，三味书屋、百草园、土谷祠都在灯下",
+          "hl": true
+        },
+        {
+          "time": "19:00",
+          "name": "晚餐",
+          "meal": {
+            "name": "仓桥直街小馆",
+            "cuisine": "绍兴小吃",
+            "perPerson": 50,
+            "recommended": "臭豆腐、萝卜丝饼、黄酒奶茶",
+            "location": "步行"
+          }
+        }
+      ]
+    },
+    {
+      "date": "12/16",
+      "weekday": "周三",
+      "theme": "安昌 · 腊月",
+      "weather": {
+        "icon": "rainy",
+        "high": 5,
+        "low": 3,
+        "text": "小雨，全程最冷"
+      },
+      "summary": "最冷的一天，去一个所有屋檐都连在一起的地方。",
+      "activities": [
+        {
+          "time": "08:00",
+          "name": "绍兴 → 安昌古镇",
+          "duration": "35min",
+          "cost": 55,
+          "transport": "打车",
+          "note": "柯桥区，20 公里。也可以坐公交，但要一小时"
+        },
+        {
+          "time": "08:40",
+          "name": "安昌古镇（三里长街）",
+          "duration": "3h",
+          "cost": 0,
+          "transport": "步行",
+          "note": "街区全天免费。廊棚一路连到底，下雨也能走完全程——这是它最体贴的地方。腊月里家家屋檐下挂满腊肠、酱鸭、鱼干，是别的季节拍不到的",
+          "hl": true
+        },
+        {
+          "time": "10:00",
+          "name": "仁昌酱园 / 师爷馆 / 城隍殿",
+          "duration": "1h",
+          "cost": 50,
+          "transport": "步行",
+          "note": "联票 50 元含 7 个点，冬季 8:00–16:30。仁昌酱园几百口酱缸排在院子里，雨落在缸盖上"
+        },
+        {
+          "time": "11:30",
+          "name": "午餐",
+          "meal": {
+            "name": "安昌老街",
+            "cuisine": "腊味",
+            "perPerson": 60,
+            "recommended": "腊肠蒸蛋、酱鸭、扎肉、黄酒",
+            "location": "廊棚下摆桌，边吃边看雨"
+          }
+        },
+        {
+          "time": "13:00",
+          "name": "继续走，拍河埠头",
+          "duration": "2h",
+          "cost": 0,
+          "transport": "步行",
+          "note": "船、洗衣的人、晒不干的衣服、桥洞下的一束光"
+        },
+        {
+          "time": "15:30",
+          "name": "安昌 → 绍兴",
+          "duration": "35min",
+          "cost": 55,
+          "transport": "打车",
+          "note": "早点回，天黑前到"
+        },
+        {
+          "time": "17:00",
+          "name": "民宿休息、修图",
+          "duration": "—",
+          "cost": 0,
+          "transport": "步行",
+          "note": ""
+        },
+        {
+          "time": "18:30",
+          "name": "晚餐",
+          "meal": {
+            "name": "老绍兴菜",
+            "cuisine": "绍兴菜",
+            "perPerson": 70,
+            "recommended": "绍三鲜、清蒸白鱼、霉干菜扣肉",
+            "location": "步行"
+          }
+        }
+      ]
+    },
+    {
+      "date": "12/17",
+      "weekday": "周四",
+      "theme": "收尾 · 返程",
+      "weather": {
+        "icon": "partlyCloudy",
+        "high": 9,
+        "low": 3,
+        "text": "阴转多云，降水概率 41%"
+      },
+      "summary": "最后一个半天，把兰亭补上。晚上九点一刻的飞机，不必赶。",
+      "activities": [
+        {
+          "time": "07:00",
+          "name": "晨拍老城（广宁桥 / 府山）",
+          "duration": "1h",
+          "cost": 0,
+          "transport": "步行",
+          "note": "日出 06:52。雨若停了，青石板会泛光，白墙会亮一个色阶。这是四天里最可能出片的一小时",
+          "hl": true
+        },
+        {
+          "time": "08:10",
+          "name": "早餐",
+          "meal": {
+            "name": "老城早点铺",
+            "cuisine": "绍兴早点",
+            "perPerson": 20,
+            "recommended": "豆腐年糕、面饽饽、粽子",
+            "location": "步行"
+          }
+        },
+        {
+          "time": "08:50",
+          "name": "沈园",
+          "duration": "50min",
+          "cost": 40,
+          "transport": "步行 10min",
+          "note": "8:00–16:40。40 元。陆游与唐婉的《钗头凤》刻在墙上，园子小，雨里最宜",
+          "hl": true
+        },
+        {
+          "time": "09:50",
+          "name": "沈园 → 兰亭",
+          "duration": "30min",
+          "cost": 40,
+          "transport": "打车",
+          "note": "城西南 11 公里。累了就砍掉这一段，直接在老城吃午饭"
+        },
+        {
+          "time": "10:20",
+          "name": "兰亭",
+          "duration": "1h40",
+          "cost": 70,
+          "transport": "步行",
+          "note": "8:00–17:20，16:50 停止入园。鹅池的白鹅、曲水流觞、御碑亭、后山的竹林。雨天竹子是墨绿的，人极少",
+          "hl": true
+        },
+        {
+          "time": "12:10",
+          "name": "兰亭 → 老城",
+          "duration": "30min",
+          "cost": 40,
+          "transport": "打车",
+          "note": ""
+        },
+        {
+          "time": "12:45",
+          "name": "午餐",
+          "meal": {
+            "name": "老绍兴菜",
+            "cuisine": "绍兴菜",
+            "perPerson": 60,
+            "recommended": "绍三鲜、清蒸白鱼、霉干菜扣肉",
+            "location": "步行"
+          }
+        },
+        {
+          "time": "13:40",
+          "name": "回民宿取行李",
+          "duration": "20min",
+          "cost": 0,
+          "transport": "步行",
+          "note": "上午出门时先退房，把包寄在前台"
+        },
+        {
+          "time": "14:10",
+          "name": "老城 → 绍兴北",
+          "duration": "30min",
+          "cost": 45,
+          "transport": "打车",
+          "note": "留足 80 分钟，雨天高架会堵"
+        },
+        {
+          "time": "15:10",
+          "name": "绍兴北 → 上海虹桥",
+          "duration": "1h20",
+          "cost": 100,
+          "transport": "高铁",
+          "note": "16:30 到虹桥。买 15:00–15:40 之间的班次"
+        },
+        {
+          "time": "16:40",
+          "name": "虹桥 → 浦东 T1",
+          "duration": "1h35",
+          "cost": 8,
+          "transport": "地铁 2 号线 / 机场一线大巴",
+          "note": "地铁约 1 小时 35 分、8 元；大巴约 70 分钟、34 元。18:15 前后到浦东"
+        },
+        {
+          "time": "18:20",
+          "name": "T1 值机、安检",
+          "duration": "45min",
+          "cost": 0,
+          "transport": "—",
+          "note": "21:15 起飞，19:30 前办完手续最稳"
+        },
+        {
+          "time": "19:10",
+          "name": "晚餐",
+          "meal": {
+            "name": "机场",
+            "cuisine": "简餐",
+            "perPerson": 60,
+            "recommended": "—",
+            "location": "T1 出发层"
+          }
+        },
+        {
+          "time": "21:15",
+          "name": "飞广州（MU5325）",
+          "duration": "—",
+          "cost": 0,
+          "transport": "—",
+          "note": "落地白云 00:10。第二天别安排早起的事"
+        }
+      ]
+    }
+  ],
+  "hotels": [
+    {
+      "city": "绍兴",
+      "name": "花築 · 陈家台门百年古宅民宿",
+      "area": "书圣故里 斜桥弄 49 号",
+      "pricePerNight": 520,
+      "highlights": "百年台门改的老宅，有天井和木格窗；出门就是书圣故里的巷子",
+      "rating": "实查 ¥4xx–5xx"
+    },
+    {
+      "city": "绍兴",
+      "name": "绍兴鲁迅故里台门文宿（仓桥直街店）",
+      "area": "鲁迅中路 170 号",
+      "pricePerNight": 460,
+      "highlights": "步行 5 分钟到鲁迅故里和仓桥直街；24 小时前台，可寄行李",
+      "rating": "实查 ¥463"
+    },
+    {
+      "city": "绍兴",
+      "name": "绍兴饭店",
+      "area": "府山路 48 号（近仓桥直街）",
+      "pricePerNight": 700,
+      "highlights": "五星园林式，白墙黛瓦、庭院连廊，本身就是拍摄对象；新楼约 600 多",
+      "rating": "参考 ¥600–1200"
+    }
+  ],
+  "budget": {
+    "transport": {
+      "items": [
+        {
+          "name": "高铁 上海虹桥 → 绍兴北",
+          "cost": 100
+        },
+        {
+          "name": "高铁 绍兴北 → 上海虹桥",
+          "cost": 100
+        },
+        {
+          "name": "绍兴市内 打车（4 天）",
+          "cost": 285
+        },
+        {
+          "name": "上海地铁 / 机场接驳",
+          "cost": 30
+        }
+      ],
+      "subtotal": 515
+    },
+    "accommodation": {
+      "items": [
+        {
+          "name": "绍兴老城台门民宿 3 晚 × ¥480",
+          "cost": 1440
+        }
+      ],
+      "subtotal": 1440
+    },
+    "food": {
+      "items": [
+        {
+          "name": "4 天餐饮（含腊味、黄酒）",
+          "cost": 700
+        }
+      ],
+      "subtotal": 700
+    },
+    "tickets": {
+      "items": [
+        {
+          "name": "香炉峰",
+          "cost": 15
+        },
+        {
+          "name": "东湖",
+          "cost": 50
+        },
+        {
+          "name": "乌篷船（一船）",
+          "cost": 85
+        },
+        {
+          "name": "安昌联票",
+          "cost": 50
+        },
+        {
+          "name": "沈园",
+          "cost": 40
+        },
+        {
+          "name": "兰亭",
+          "cost": 70
+        }
+      ],
+      "subtotal": 310
+    },
+    "other": {
+      "items": [
+        {
+          "name": "黄酒 / 咖啡 / 伴手礼",
+          "cost": 320
+        }
+      ],
+      "subtotal": 320
+    },
+    "total": 3285,
+    "perPerson": 3215,
+    "note": "不含已订机票（广州—上海往返，参考 ¥1200–1600）。民宿周末上浮约 30%，周中入住更便宜；机票与房价为动态定价，出行前请再确认。"
+  },
+  "tips": [
+    "12/14 上午留足三小时余量：浦东取行李 + 2 号线 1h40 + 进站安检 20 分钟。宁可订 13:00 的车，也别为省一小时跑崩",
+    "香炉峰的台阶雨天很滑，鞋必须防滑；一千级上去，慢一点，别在雾最浓的时候下台阶。",
+    "浦东到虹桥最稳是 2 号线直达（约 1 小时 40 分）；赶时间坐磁浮到龙阳路再换 2 号线，省半小时。",
+    "安昌的联票 50 元可以不买。只逛街、只拍腊味、只在廊棚下吃一顿，一分钱不花，看到的已经够多。",
+    "鲁迅故里免费但要实名预约，周一 8:30–17:00、周二到周日 8:30–21:00。你正好周二去，晚上人最少。",
+    "绍兴北站离老城 15 公里，打车 30 分钟 45 元左右；BRT1 只要 2 元，但要 40 分钟。",
+    "12/16 最冷（4.6/3.1℃），安昌在河边风大，体感比城里再低两度，多带一件。",
+    "黄酒要温。太雕偏甜、加饭偏醇、元红清爽；一个人一小壶就够，别买大坛。",
+    "如果想把书法线补齐，12/16 下午可以把安昌换成兰亭（70 元，8:00–17:20）。但我更推荐安昌——腊味只有冬天有。",
+    "回程是 21:15 浦东 T1。12/17 15:10 从绍兴北走，18:15 到浦东，留两个半小时；落地广州 00:10，第二天别排事。"
+  ],
+  "photoNotes": [
+    {
+      "title": "雨不会打断你",
+      "text": "绍兴的好处不是雨少，是雨淋不到你——廊棚、骑楼、桥洞、台门天井，全是天然的雨棚。你可以一整天在外面走，还一直是干的。"
+    },
+    {
+      "title": "题材",
+      "text": "石桥与河埠头、台门的门楣与门环、乌篷船与船工的背影、廊棚下挂的腊肠酱鸭、酱园的缸阵、白墙上的水痕、桥洞下漏进来的一束光。"
+    },
+    {
+      "title": "器材",
+      "text": "35mm 走街，85mm 或 70-200 拍对岸的窗和船。雨天少换镜头；带一块干布、两个密封袋，进室内前先装袋。"
+    },
+    {
+      "title": "时间",
+      "text": "06:40–08:30 晨雾与空巷；16:30–17:10 蓝调；雨天的正午光反而是匀的，适合拍室内、细节和人。"
+    },
+    {
+      "title": "一个建议",
+      "text": "四天只给自己一个主题，比如「桥」。绍兴有六百多座桥，四天走不完，也就不必走完。"
+    }
+  ],
+  "bookingList": [
+    {
+      "when": "出发前",
+      "what": "高铁票 上海虹桥 ↔ 绍兴北（12/14 12:40 后 / 12/17 15:10 前后）",
+      "how": "12306，二等座 100 元，班次密集"
+    },
+    {
+      "when": "出发前",
+      "what": "老城台门民宿 3 晚（书圣故里 / 仓桥直街）",
+      "how": "周中价更低；有能力的选带天井的房间"
+    },
+    {
+      "when": "提前 1–2 天",
+      "what": "鲁迅故里 实名预约（12/15 傍晚）",
+      "how": "公众号「绍兴市文旅集团」，免费"
+    },
+    {
+      "when": "12/15 早",
+      "what": "香炉峰 + 东湖 + 乌篷船",
+      "how": "香炉峰 15 元含电瓶车（5:00 开门）；东湖 50 元；乌篷船 85 元一船，码头买"
+    },
+    {
+      "when": "12/16 现场",
+      "what": "安昌古镇（可选联票）",
+      "how": "街区免费；联票 50 元含 7 个景点，冬季 8:00–16:30"
+    },
+    {
+      "when": "出发前",
+      "what": "沈园（12/17）",
+      "how": "现场扫码「绍兴市文旅集团」购票，40 元"
+    },
+    {
+      "when": "现场",
+      "what": "兰亭（12/17）",
+      "how": "现场购票 70 元，8:00–17:20，16:50 停止入园"
+    }
+  ]
+}</script>
+
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('tripdata').textContent);
+  var $ = function (s) { return document.querySelector(s); };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function yuan(n) { return '¥' + Number(n).toLocaleString('zh-CN'); }
+
+  var ICON = { rainy: '雨', partlyCloudy: '阴转多云', sunny: '晴', cloudy: '阴' };
+
+  /* ---- 天气 ---- */
+  var wx = $('#wx');
+  var h = '<h2>这四天会是什么天气</h2>';
+  h += '<p class="wxsum">' + esc(D.weather.summary) + ' · 平均 ' + D.weather.avgHigh + '° / ' + D.weather.avgLow + '° · ' + esc(D.weather.rainfall) + '</p>';
+  h += '<div class="wx-days">';
+  D.days.forEach(function (d) {
+    h += '<div class="wx-day">';
+    h += '<div class="d">' + esc(d.date) + ' ' + esc(d.weekday) + '</div>';
+    h += '<div class="ic">' + esc(ICON[d.weather.icon] || '雨') + '</div>';
+    h += '<div class="t"><b>' + d.weather.high + '°</b> <span>/ ' + d.weather.low + '°</span></div>';
+    h += '</div>';
+  });
+  h += '</div>';
+  h += '<div class="wx-clothing"><div><span>穿</span>' + esc(D.weather.clothing) + '</div><div><span>注意</span>' + esc(D.weather.tips) + '</div></div>';
+  wx.innerHTML = h;
+
+  /* ---- 导航 ---- */
+  var nav = $('#daynav');
+  var nh = '';
+  D.days.forEach(function (d, i) {
+    nh += '<a href="#d' + i + '" data-i="' + i + '"><b>' + esc(d.date) + '</b><span class="nt">' + esc(d.theme) + '</span></a>';
+  });
+  nav.innerHTML = nh;
+
+  /* ---- 每日 ---- */
+  var app = $('#app');
+  var ah = '';
+  D.days.forEach(function (d, i) {
+    ah += '<section class="day" id="d' + i + '">';
+    ah += '<div class="day-head">';
+    ah += '<div class="day-date">' + esc(d.date) + '<small>' + esc(d.weekday) + '</small></div>';
+    ah += '<div class="day-theme">' + esc(d.theme) + '</div>';
+    ah += '<div class="day-wx">' + esc(d.weather.text) + ' · ' + d.weather.high + '°/' + d.weather.low + '°</div>';
+    ah += '</div>';
+    ah += '<p class="day-sum">' + esc(d.summary) + '</p>';
+    ah += '<ol class="tl">';
+    d.activities.forEach(function (a) {
+      ah += '<li' + (a.hl ? ' class="hl"' : '') + '>';
+      ah += '<div class="time">' + esc(a.time) + '</div>';
+      ah += '<div class="body">';
+      ah += '<p class="name">' + esc(a.name) +
+            (a.duration && a.duration !== '—' ? '<span class="dur">' + esc(a.duration) + '</span>' : '') + '</p>';
+      var meta = [];
+      if (a.transport && a.transport !== '—') meta.push(esc(a.transport));
+      if (a.cost > 0) meta.push('<span class="cost">' + yuan(a.cost) + '</span>');
+      if (meta.length) ah += '<p class="meta">' + meta.join('') + '</p>';
+      if (a.note) ah += '<p class="note">' + esc(a.note) + '</p>';
+      if (a.meal) {
+        var m = a.meal;
+        ah += '<div class="meal"><p class="mname">' + esc(m.name) + '</p><p class="mrow">' +
+              '<span>' + esc(m.cuisine) + '</span>' +
+              '<span>人均 ' + yuan(m.perPerson) + '</span>' +
+              '<span>' + esc(m.recommended) + '</span>' +
+              '<span>' + esc(m.location) + '</span></p></div>';
+      }
+      ah += '</div></li>';
+    });
+    ah += '</ol></section>';
+  });
+  app.innerHTML = ah;
+
+  /* ---- 酒店 ---- */
+  var hh = '', city = '';
+  D.hotels.forEach(function (x) {
+    if (x.city !== city) {
+      if (city) hh += '</div>';
+      hh += '<div class="city-h">' + esc(x.city) + '</div><div class="hotels">';
+      city = x.city;
+    }
+    hh += '<div class="hotel">';
+    hh += '<p class="hname">' + esc(x.name) + '</p>';
+    hh += '<p class="harea">' + esc(x.area) + '</p>';
+    hh += '<p class="hprice">' + yuan(x.pricePerNight) + '<small>/ 晚</small></p>';
+    hh += '<p class="hhigh">' + esc(x.highlights) + '</p>';
+    hh += '<span class="hsrc">' + esc(x.rating) + '</span>';
+    hh += '</div>';
+  });
+  if (city) hh += '</div>';
+  $('#hotels').innerHTML = hh;
+
+  /* ---- 预算 ---- */
+  var B = D.budget;
+  var rows = [
+    { k: 'transport', label: '交通' },
+    { k: 'accommodation', label: '住宿' },
+    { k: 'food', label: '餐饮' },
+    { k: 'other', label: '其他' },
+    { k: 'tickets', label: '门票' }
+  ];
+  var max = 1;
+  rows.forEach(function (r) { max = Math.max(max, B[r.k].subtotal); });
+  var bh = '';
+  rows.forEach(function (r) {
+    var v = B[r.k].subtotal;
+    var pct = Math.max(1.2, (v / max) * 100);
+    bh += '<div class="brow">';
+    bh += '<div class="bl">' + r.label + '</div>';
+    bh += '<div class="bbar"><i style="width:' + pct.toFixed(1) + '%"></i></div>';
+    bh += '<div class="bval">' + yuan(v) + '<small>' + Math.round(v / B.total * 100) + '%</small></div>';
+    bh += '</div>';
+  });
+  bh += '<div class="btotal"><div class="lb">合计（单人）</div><div class="vl">' + yuan(B.total) + '<small></small></div></div>';
+  bh += '<p class="bnote">' + esc(B.note) + '</p>';
+  $('#budget').innerHTML = bh;
+
+  /* ---- 拍摄笔记 ---- */
+  var ph = '';
+  D.photoNotes.forEach(function (p) {
+    ph += '<div class="photo"><h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p></div>';
+  });
+  $('#photos').innerHTML = ph;
+
+  /* ---- 待办 ---- */
+  var bk = '<table class="book"><thead><tr><th>时间</th><th>要做的事</th><th>怎么做</th></tr></thead><tbody>';
+  D.bookingList.forEach(function (b) {
+    bk += '<tr><td>' + esc(b.when) + '</td><td>' + esc(b.what) + '</td><td>' + esc(b.how) + '</td></tr>';
+  });
+  bk += '</tbody></table>';
+  $('#book').innerHTML = bk;
+
+  /* ---- 提醒 ---- */
+  var th = '';
+  D.tips.forEach(function (t) { th += '<li>' + esc(t) + '</li>'; });
+  $('#tips').innerHTML = th;
+
+  /* ---- 页脚 ---- */
+  $('#gen').textContent = '整理于 ' + D.generationDate + ' · ' + D.title + ' · 上海进出';
+
+  /* ---- 导航高亮 ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.daynav a'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.day'));
+  function onScroll() {
+    var y = window.scrollY + 140, cur = 0;
+    secs.forEach(function (s, i) { if (s.offsetTop <= y) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var t = document.getElementById('d' + a.getAttribute('data-i'));
+      if (t) window.scrollTo({ top: t.offsetTop - 56, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
