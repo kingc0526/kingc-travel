@@ -1133,7 +1133,7 @@
     bh += '<div class="brow">';
     bh += '<div class="bl">' + r.label + '</div>';
     bh += '<div class="bbar"><i style="width:' + pct.toFixed(1) + '%"></i></div>';
-    bh += '<div class="bval">' + yuan(v) + '<small>' + Math.round(v / B.total * 100) + '%</small></div>';
+    bh += '<div class="bval">' + yuan(v) + '<small>' + (B.total ? Math.round(v / B.total * 100) + '%' : (v == null ? '' : '参考')) + '</small></div>';
     bh += '</div>';
   });
   bh += '<div class="btotal"><div class="lb">总预算（待确认）</div><div class="vl">' + yuan(B.total) + '<small></small></div></div>';
